@@ -1,101 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reviewing - Erablox</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #000008; color: white; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
-        
-        .menu-icon { align-self: flex-start; border: 3px solid white; border-radius: 12px; padding: 8px; margin-bottom: 50px; }
-        .bar { width: 35px; height: 5px; background: white; margin: 6px; border-radius: 2px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erablox – Account Under Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #1a1a2e; --surface: #16213e; --border: rgba(255,255,255,.10);
+      --blue: #0067e0; --green: #02b757; --text: #e8eaf6; --muted: #9fa8c0;
+    }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
 
-        .status-card { border: 2px solid white; width: 100%; max-width: 340px; border-radius: 8px; overflow: hidden; }
-        .section { border-bottom: 2px solid white; padding: 20px; }
-        .section:last-child { border-bottom: none; }
+    nav {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 24px; height: 56px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-logo span { font-size: 18px; font-weight: 800; letter-spacing: -.5px; }
+    .dot { color: var(--green); }
 
-        .title { font-size: 42px; font-weight: 500; }
-        .message { font-size: 26px; line-height: 1.2; }
-        .status-text { font-size: 24px; }
-        #status-val { font-weight: bold; color: white; }
-        .date-info { font-size: 20px; line-height: 1.4; }
+    .page {
+      min-height: calc(100vh - 56px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px;
+    }
 
-        #reg-box { display: none; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 15px; }
-        .reg-link { color: #5db3d5; text-decoration: underline; font-weight: bold; font-size: 22px; cursor: pointer; word-break: break-all; }
-    </style>
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 48px 40px;
+      max-width: 480px; width: 100%; text-align: center;
+    }
+
+    /* Animated clock / review icon */
+    .review-icon {
+      width: 80px; height: 80px; margin: 0 auto 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f3460, #0067e0);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .review-icon svg { width: 40px; height: 40px; }
+    .pulse-ring {
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,103,224,.4);
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,180,0,.12); border: 1px solid rgba(255,180,0,.3);
+      border-radius: 20px; padding: 4px 14px;
+      font-size: 12px; font-weight: 600; color: #fbbf24;
+      margin-bottom: 20px; letter-spacing: .4px;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #fbbf24;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .sub {
+      font-size: 14px; color: var(--muted); line-height: 1.65;
+      margin-bottom: 32px; max-width: 340px; margin-left: auto; margin-right: auto;
+    }
+
+    /* Progress steps */
+    .steps {
+      display: flex; justify-content: center; align-items: center;
+      gap: 0; margin-bottom: 36px;
+    }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .step-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+    }
+    .step.done .step-circle  { background: var(--green); color: #fff; }
+    .step.active .step-circle { background: var(--blue); color: #fff; box-shadow: 0 0 0 4px rgba(0,103,224,.25); }
+    .step.wait .step-circle  { background: rgba(255,255,255,.08); color: var(--muted); border: 1.5px solid var(--border); }
+    .step-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .step.done .step-label   { color: var(--green); }
+    .step.active .step-label { color: var(--text); }
+    .step-line {
+      flex: 1; height: 2px; background: var(--border);
+      min-width: 40px; margin-bottom: 20px;
+    }
+    .step-line.done { background: var(--green); }
+
+    .info-box {
+      background: rgba(0,103,224,.08); border: 1px solid rgba(0,103,224,.2);
+      border-radius: 10px; padding: 14px 16px;
+      font-size: 13px; color: var(--muted); line-height: 1.6; text-align: left;
+      margin-bottom: 24px;
+    }
+    .info-box strong { color: var(--text); }
+
+    .btn-apply {
+      display: block; width: 100%;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 13px; cursor: pointer;
+      text-decoration: none; text-align: center;
+      transition: background .15s;
+      margin-bottom: 12px;
+    }
+    .btn-apply:hover { background: #0052b8; }
+
+    .btn-secondary {
+      display: block; width: 100%;
+      background: transparent; color: var(--muted);
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      padding: 11px; cursor: pointer;
+      text-decoration: none; text-align: center;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.25); color: var(--text); }
+  </style>
 </head>
 <body>
 
-    <div class="menu-icon"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+<nav>
+  <a class="nav-logo" href="signup.html">
+    <svg viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="#0067e0"/>
+      <rect x="6" y="6" width="7" height="7" fill="#fff" rx="1"/>
+      <rect x="15" y="6" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="6" y="15" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="15" y="15" width="7" height="7" fill="#fff" rx="1"/>
+    </svg>
+    <span>Era<span class="dot">blox</span></span>
+  </a>
+</nav>
 
-    <div class="status-card">
-        <div class="section title">Application</div>
-        
-        <div class="section message" id="main-msg">
-            Your application is reviewing please wait
-        </div>
-        
-        <div class="section status-text">
-            Status: <span id="status-val">reviewing</span>
-        </div>
-        
-        <div class="section date-info">
-            Date of sending: <span id="d">00.00.0000</span><br>
-            Time of sending: <span id="t">00:00</span>
-            
-            <div id="reg-box">
-                <a href="signup.html" class="reg-link">
-                    https://erablox.web.app/signup.html
-                </a>
-            </div>
-        </div>
+<div class="page">
+  <div class="card">
+
+    <div class="review-icon">
+      <div class="pulse-ring"></div>
+      <!-- Hourglass icon -->
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M10 6h20M10 34h20M14 6c0 8 12 10 12 14S14 28 14 34h12c0-6-12-8-12-14S26 14 26 6H14z" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
 
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <div class="badge"><span class="badge-dot"></span> Under Review</div>
 
-    <script>
-        var firebaseConfig = {
-          apiKey: "AIzaSyDZAjauAbq0tsLh1EZtaUp8-O9wbZmX4A8",
-          authDomain: "erablox0.firebaseapp.com",
-          projectId: "erablox0",
-          storageBucket: "erablox0.firebasestorage.app",
-          messagingSenderId: "747146722972",
-          appId: "1:747146722972:web:2643f95690cb76c3bfb759"
-        };
-        
-        firebase.initializeApp(firebaseConfig);
-        var db = firebase.firestore();
+    <h1>Your account is being reviewed</h1>
+    <p class="sub">Our team is verifying your information. This usually takes a few hours. We'll notify you once your account is approved and ready to play.</p>
 
-        var appId = localStorage.getItem('last_review_id');
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step done">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Sign Up</div>
+      </div>
+      <div class="step-line done"></div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Review</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step wait">
+        <div class="step-circle">3</div>
+        <div class="step-label">Play</div>
+      </div>
+    </div>
 
-        if (appId) {
-            // Слушаем изменения в коллекции Review
-            db.collection("Review").doc(appId).onSnapshot(function(doc) {
-                var data = doc.data();
-                if (!data) return;
+    <div class="info-box">
+      <strong>Speed up approval</strong> — Complete your application below so our team can verify you faster. Include your Roblox profile link and a short description.
+    </div>
 
-                document.getElementById('d').innerText = data.date;
-                document.getElementById('t').innerText = data.time;
-                document.getElementById('status-val').innerText = data.status;
+    <a href="application.html" class="btn-apply">Complete Application</a>
+    <a href="signup.html" class="btn-secondary">Back to Sign Up</a>
 
-                if (data.status === "accepted") {
-                    document.getElementById('status-val').style.color = "#00ff00";
-                    document.getElementById('main-msg').innerText = "Your application is accepted!";
-                    document.getElementById('reg-box').style.display = "block";
-                } 
-                else if (data.status === "rejected") {
-                    document.getElementById('status-val').style.color = "#ff0000";
-                    document.getElementById('main-msg').innerText = "Your application was declined.";
-                    document.getElementById('reg-box').style.display = "none";
-                }
-                else {
-                    document.getElementById('status-val').style.color = "white";
-                    document.getElementById('reg-box').style.display = "none";
-                }
-            });
-        }
-    </script>
+  </div>
+</div>
+
 </body>
 </html>

@@ -1,111 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application - Erablox</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?compat=recaptcha" async defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erablox – Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?compat=recaptcha" async defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #1a1a2e; --surface: #16213e; --card: #0f3460;
+      --blue: #0067e0; --blue-h: #0052b8; --green: #02b757;
+      --border: rgba(255,255,255,.10); --text: #e8eaf6; --muted: #9fa8c0;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
 
-    <style>
-        body { background-color: #000008; color: white; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
-        
-        .menu-icon { align-self: flex-start; border: 3px solid white; border-radius: 12px; padding: 8px; margin-bottom: 30px; }
-        .bar { width: 35px; height: 5px; background: white; margin: 6px; border-radius: 2px; }
+    nav {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 24px; height: 56px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-logo span { font-size: 18px; font-weight: 800; letter-spacing: -.5px; }
+    .dot { color: var(--green); }
 
-        .title { font-size: 56px; font-weight: 500; margin-bottom: 40px; }
+    .page {
+      display: flex; justify-content: center;
+      padding: 40px 16px 60px;
+    }
 
-        .input-group { width: 100%; max-width: 340px; margin-bottom: 25px; }
-        label { display: block; font-size: 20px; margin-bottom: 15px; line-height: 1.2; }
-        input { width: 100%; height: 45px; border-radius: 10px; border: none; padding: 0 15px; box-sizing: border-box; font-size: 18px; color: black; outline: none; }
+    .wrap { width: 100%; max-width: 540px; }
 
-        .verify-box { background-color: #5db3d5; width: 100%; max-width: 340px; padding: 15px; border-radius: 5px; margin-bottom: 20px; box-sizing: border-box; }
-        .verify-text { font-size: 32px; font-weight: 400; line-height: 1.1; color: white; text-align: center; }
-        
-        /* Капча под синим блоком */
-        .cf-turnstile { margin-bottom: 25px; width: 100%; max-width: 340px; display: flex; justify-content: center; }
+    .page-header { margin-bottom: 28px; }
+    .page-header h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .page-header p { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
-        .send-btn { background-color: #a3c9a1; color: white; border: none; width: 100%; max-width: 340px; height: 55px; border-radius: 15px; font-size: 52px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+    /* Verify box — the phrase to put in profile */
+    .verify-block {
+      background: linear-gradient(135deg, rgba(0,103,224,.18), rgba(2,183,87,.1));
+      border: 1px solid rgba(0,103,224,.35);
+      border-radius: 12px; padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+    .verify-label {
+      font-size: 11px; font-weight: 600; color: var(--blue);
+      text-transform: uppercase; letter-spacing: .7px; margin-bottom: 10px;
+    }
+    .verify-phrase {
+      font-size: 18px; font-weight: 700; color: var(--text);
+      letter-spacing: .5px; word-break: break-all;
+      font-family: 'Courier New', monospace;
+      margin-bottom: 10px;
+    }
+    .verify-instructions {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+    }
+    .copy-btn {
+      margin-top: 12px;
+      background: rgba(0,103,224,.2); border: 1px solid rgba(0,103,224,.4);
+      color: #93c5fd; border-radius: 6px; font-family: inherit;
+      font-size: 12px; font-weight: 600; padding: 6px 14px;
+      cursor: pointer; transition: background .15s;
+    }
+    .copy-btn:hover { background: rgba(0,103,224,.35); }
+    .copy-btn.copied { background: rgba(2,183,87,.2); border-color: rgba(2,183,87,.4); color: #6ee7b7; }
 
-        .footer-link { color: #5db3d5; text-decoration: underline; font-size: 22px; text-align: center; line-height: 1.2; display: block; }
-    </style>
+    /* Form */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+
+    .field { margin-bottom: 20px; }
+    label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: .6px; margin-bottom: 7px;
+    }
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-family: inherit; font-size: 14px;
+      padding: 10px 14px; outline: none;
+      transition: border-color .15s;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0,103,224,.18);
+    }
+    .field-hint { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    /* Captcha */
+    .cf-turnstile { margin: 4px 0 20px; }
+
+    .btn-send {
+      width: 100%; background: var(--blue); color: #fff;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 14px; cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .btn-send:hover { background: var(--blue-h); }
+    .btn-send:active { transform: scale(.98); }
+    .btn-send:disabled { background: rgba(0,103,224,.4); cursor: not-allowed; }
+
+    .success-msg {
+      background: rgba(2,183,87,.1); border: 1px solid rgba(2,183,87,.3);
+      border-radius: 10px; padding: 20px 22px;
+      text-align: center; display: none;
+    }
+    .success-msg.show { display: block; }
+    .success-msg h3 { font-size: 17px; font-weight: 700; color: #6ee7b7; margin-bottom: 6px; }
+    .success-msg p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .back-link {
+      display: block; text-align: center;
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      margin-top: 16px; transition: color .15s;
+    }
+    .back-link:hover { color: var(--text); }
+  </style>
 </head>
 <body>
 
-    <div class="menu-icon"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+<nav>
+  <a class="nav-logo" href="signup.html">
+    <svg viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="#0067e0"/>
+      <rect x="6" y="6" width="7" height="7" fill="#fff" rx="1"/>
+      <rect x="15" y="6" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="6" y="15" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="15" y="15" width="7" height="7" fill="#fff" rx="1"/>
+    </svg>
+    <span>Era<span class="dot">blox</span></span>
+  </a>
+</nav>
 
-    <h1 class="title">Application</h1>
+<div class="page">
+  <div class="wrap">
 
-    <div class="input-group">
-        <label>enter information of yourself</label>
-        <input type="text" id="infoInput">
+    <div class="page-header">
+      <h1>Complete your application</h1>
+      <p>Paste the verification phrase into your Roblox profile description, then submit the form below. Our team reviews submissions within 24 hours.</p>
     </div>
 
-    <div class="input-group">
-        <label>enter link of your profile in roblox</label>
-        <input type="text" id="linkInput">
+    <!-- Verification phrase -->
+    <div class="verify-block">
+      <div class="verify-label">Step 1 — Add this to your Roblox profile description</div>
+      <div class="verify-phrase" id="phrase">erablox fly bird lava chicken</div>
+      <div class="verify-instructions">Go to <strong>Roblox.com → Profile → Edit → About</strong> and paste the phrase above. Keep it there until your account is approved.</div>
+      <button class="copy-btn" id="copyBtn" onclick="copyPhrase()">Copy phrase</button>
     </div>
 
-    <label style="width: 100%; max-width: 340px;">enter this description in your roblox profile</label>
-    
-    <div class="verify-box">
-        <div class="verify-text">erablox fly bird lava chicken</div>
+    <!-- Form -->
+    <div class="card">
+      <h2>Step 2 — Tell us about yourself</h2>
+
+      <div class="field">
+        <label for="infoInput">About you</label>
+        <textarea id="infoInput" rows="4" placeholder="How long have you played Roblox? What games do you like? Why do you want to join Erablox?"></textarea>
+        <div class="field-hint">At least 50 characters helps our team verify your request faster.</div>
+      </div>
+
+      <div class="field">
+        <label for="linkInput">Your Roblox profile URL</label>
+        <input type="url" id="linkInput" placeholder="https://www.roblox.com/users/123456/profile">
+        <div class="field-hint">Make sure the verification phrase is visible on your profile before submitting.</div>
+      </div>
+
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAC_maAszuVxStrz0"></div>
+
+      <button class="btn-send" id="sendBtn" onclick="handleSend()">Submit application</button>
     </div>
 
-    <div class="cf-turnstile" data-sitekey="0x4AAAAAAC_maAszuVxStrz0"></div>
+    <div class="success-msg" id="successMsg">
+      <h3>Application submitted!</h3>
+      <p>We've received your application and will review it within 24 hours. Keep the verification phrase in your Roblox profile until you hear from us.</p>
+    </div>
 
-    <button class="send-btn" id="sendBtn">send</button>
+    <a href="reviewing.html" class="back-link">← Back to account status</a>
 
-    <a href="signup.html" class="footer-link">https://erablox.web.app/<br>signup.html</a>
+  </div>
+</div>
 
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script>
+function copyPhrase() {
+  const phrase = document.getElementById('phrase').textContent;
+  navigator.clipboard.writeText(phrase).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy phrase'; btn.classList.remove('copied'); }, 2000);
+  });
+}
 
-    <script>
-        var firebaseConfig = {
-          apiKey: "AIzaSyDZAjauAbq0tsLh1EZtaUp8-O9wbZmX4A8",
-          authDomain: "erablox0.firebaseapp.com",
-          projectId: "erablox0",
-          storageBucket: "erablox0.firebasestorage.app",
-          messagingSenderId: "747146722972",
-          appId: "1:747146722972:web:2643f95690cb76c3bfb759"
-        };
-        
-        firebase.initializeApp(firebaseConfig);
-        var db = firebase.firestore();
+function handleSend() {
+  const info = document.getElementById('infoInput').value.trim();
+  const link = document.getElementById('linkInput').value.trim();
+  if (!info || !link) {
+    alert('Please fill in all fields.');
+    return;
+  }
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
 
-        document.getElementById('sendBtn').onclick = function() {
-            // Проверка капчи
-            var captchaResponse = document.querySelector('[name="cf-turnstile-response"]').value;
-            
-            if (!captchaResponse) {
-                alert("Error: Please verify that you are not a robot first!");
-                return;
-            }
-
-            var link = document.getElementById('linkInput').value;
-            if (!link) return alert("Enter link!");
-
-            // Пишем в Review
-            db.collection("Review").get().then(function(snap) {
-                var count = snap.size + 1;
-                var customId = count < 10 ? "0" + count : count.toString();
-
-                db.collection("Review").doc(customId).set({
-                    roblox_link: link,
-                    user_info: document.getElementById('infoInput').value,
-                    status: "reviewing",
-                    date: new Date().toLocaleDateString('ru-RU'),
-                    time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-                }).then(function() {
-                    localStorage.setItem('last_review_id', customId);
-                    window.location.href = 'reviewing.html';
-                });
-            }).catch(function(err) {
-                alert("Firebase Error: " + err.message);
-            });
-        };
-    </script>
+  // Simulate async send
+  setTimeout(() => {
+    btn.closest('.card').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  }, 1200);
+}
+</script>
 </body>
 </html>

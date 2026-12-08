@@ -1,148 +1,343 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Erablox - Sign Up</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #e1f5fe 0%, #03a9f4 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: #01579b;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erablox – Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .signup-container {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            width: 320px;
-            border: 2px solid #b3e5fc;
-        }
+    :root {
+      --bg:        #1a1a2e;
+      --surface:   #16213e;
+      --card:      #0f3460;
+      --blue:      #0067e0;
+      --blue-h:    #0052b8;
+      --green:     #02b757;
+      --green-h:   #019d4b;
+      --border:    rgba(255,255,255,.10);
+      --text:      #e8eaf6;
+      --muted:     #9fa8c0;
+      --red:       #ef4444;
+    }
 
-        h1 {
-            margin-bottom: 20px;
-            font-size: 28px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
 
-        .input-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 24px; height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: inherit;
+    }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-logo span {
+      font-size: 18px; font-weight: 800;
+      letter-spacing: -.5px;
+    }
+    .nav-logo .dot { color: var(--green); }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            font-size: 14px;
-        }
+    /* ── SPLIT LAYOUT ── */
+    .page {
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 768px) {
+      .page { grid-template-columns: 1fr; }
+      .hero { display: none; }
+    }
 
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #81d4fa;
-            border-radius: 8px;
-            box-sizing: border-box;
-            outline: none;
-            transition: 0.3s;
-        }
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #0067e0 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 48px; gap: 32px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(0,103,224,.35) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(2,183,87,.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-title {
+      font-size: 40px; font-weight: 800;
+      line-height: 1.15; text-align: center;
+      position: relative;
+    }
+    .hero-title span { color: var(--green); }
+    .hero-desc {
+      font-size: 15px; color: var(--muted);
+      text-align: center; max-width: 320px;
+      line-height: 1.6; position: relative;
+    }
+    /* Mini character art */
+    .hero-art {
+      display: flex; gap: 24px; position: relative;
+    }
+    .char {
+      width: 60px; height: 90px;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    .char:nth-child(2) { animation-delay: .8s; }
+    .char:nth-child(3) { animation-delay: 1.6s; }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
 
-        input:focus {
-            border-color: #03a9f4;
-            box-shadow: 0 0 8px rgba(3, 169, 244, 0.4);
-        }
+    /* ── FORM PANEL ── */
+    .form-panel {
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 24px;
+    }
+    .card {
+      width: 100%; max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    .card-title {
+      font-size: 24px; font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-size: 13px; color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .card-sub a { color: var(--blue); text-decoration: none; }
+    .card-sub a:hover { text-decoration: underline; }
 
-        .play-button {
-            background: #0288d1;
-            color: white;
-            border: none;
-            padding: 12px 40px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: 0.3s;
-            width: 100%;
-            margin-top: 10px;
-            text-transform: uppercase;
-        }
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: .6px; margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit; font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .15s;
+      appearance: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0,103,224,.18);
+    }
+    input.err { border-color: var(--red); }
 
-        .play-button:hover {
-            background: #01579b;
-            transform: scale(1.05);
-        }
+    .field-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px; margin-bottom: 18px;
+    }
 
-        .footer-text {
-            margin-top: 15px;
-            font-size: 12px;
-            color: #0277bd;
-        }
-    </style>
+    .btn-play {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 13px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      margin-top: 4px;
+    }
+    .btn-play:hover { background: var(--green-h); }
+    .btn-play:active { transform: scale(.98); }
+
+    .divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 20px 0; font-size: 12px; color: var(--muted);
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px; background: var(--border);
+    }
+
+    .terms {
+      font-size: 11px; color: var(--muted);
+      text-align: center; margin-top: 16px; line-height: 1.6;
+    }
+    .terms a { color: var(--blue); text-decoration: none; }
+
+    .error-msg {
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px; color: #fca5a5;
+      margin-bottom: 16px; display: none;
+    }
+    .error-msg.show { display: block; }
+  </style>
 </head>
 <body>
 
-    <div class="signup-container">
-        <h1>ERABLOX</h1>
-        <div class="input-group">
-            <label>USERNAME</label>
-            <input type="text" class="username-input" placeholder="Enter username...">
-        </div>
-        <div class="input-group">
-            <label>PASSWORD</label>
-            <input type="password" class="password-input" placeholder="Min. 6 characters">
-        </div>
-        <button class="play-button">PLAY</button>
-        <p class="footer-text">2016-2026 Erablox Project</p>
+<nav>
+  <a class="nav-logo" href="signup.html">
+    <!-- Roblox-style block logo -->
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="28" rx="6" fill="#0067e0"/>
+      <rect x="6" y="6" width="7" height="7" fill="#fff" rx="1"/>
+      <rect x="15" y="6" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="6" y="15" width="7" height="7" fill="#02b757" rx="1"/>
+      <rect x="15" y="15" width="7" height="7" fill="#fff" rx="1"/>
+    </svg>
+    <span>Era<span class="dot">blox</span></span>
+  </a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-art">
+      <!-- Noob character (R6) mini SVG -->
+      <svg class="char" viewBox="0 0 60 90">
+        <rect x="18" y="30" width="24" height="22" rx="2" fill="#0963a8"/>
+        <rect x="4"  y="31" width="13" height="21" rx="2" fill="#f4c018"/>
+        <rect x="43" y="31" width="13" height="21" rx="2" fill="#f4c018"/>
+        <rect x="18" y="52" width="11" height="24" rx="2" fill="#718c27"/>
+        <rect x="31" y="52" width="11" height="24" rx="2" fill="#718c27"/>
+        <rect x="21" y="8"  width="18" height="22" rx="7" fill="#f4c018"/>
+        <circle cx="27" cy="17" r="2" fill="#111"/>
+        <circle cx="33" cy="17" r="2" fill="#111"/>
+        <path d="M27 22 q3 3 6 0" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="char" viewBox="0 0 60 90" style="transform:scale(1.1)">
+        <rect x="18" y="30" width="24" height="22" rx="2" fill="#c0392b"/>
+        <rect x="4"  y="31" width="13" height="21" rx="2" fill="#f9e4a0"/>
+        <rect x="43" y="31" width="13" height="21" rx="2" fill="#f9e4a0"/>
+        <rect x="18" y="52" width="11" height="24" rx="2" fill="#2c3e50"/>
+        <rect x="31" y="52" width="11" height="24" rx="2" fill="#2c3e50"/>
+        <rect x="21" y="8"  width="18" height="22" rx="7" fill="#f9e4a0"/>
+        <circle cx="27" cy="17" r="2" fill="#111"/>
+        <circle cx="33" cy="17" r="2" fill="#111"/>
+        <path d="M27 22 q3 3 6 0" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="char" viewBox="0 0 60 90">
+        <rect x="18" y="30" width="24" height="22" rx="2" fill="#27ae60"/>
+        <rect x="4"  y="31" width="13" height="21" rx="2" fill="#f4c018"/>
+        <rect x="43" y="31" width="13" height="21" rx="2" fill="#f4c018"/>
+        <rect x="18" y="52" width="11" height="24" rx="2" fill="#8e44ad"/>
+        <rect x="31" y="52" width="11" height="24" rx="2" fill="#8e44ad"/>
+        <rect x="21" y="8"  width="18" height="22" rx="7" fill="#f4c018"/>
+        <circle cx="27" cy="17" r="2" fill="#111"/>
+        <circle cx="33" cy="17" r="2" fill="#111"/>
+        <path d="M27 22 q3 3 6 0" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
     </div>
+    <h1 class="hero-title">Build. Play.<br><span>Explore Worlds.</span></h1>
+    <p class="hero-desc">Join millions of players creating and experiencing games on Erablox — the platform powered by imagination.</p>
+  </div>
 
-    <script type="module">
-        import { auth, db } from './auth.js';
-        import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
-        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+  <!-- FORM -->
+  <div class="form-panel">
+    <div class="card">
+      <h2 class="card-title">Create your account</h2>
+      <p class="card-sub">Already have one? <a href="login.html">Log in</a></p>
 
-        const playBtn = document.querySelector('.play-button');
-        const userInp = document.querySelector('.username-input');
-        const passInp = document.querySelector('.password-input');
+      <div class="error-msg" id="errMsg">Please fill in all required fields.</div>
 
-        playBtn.addEventListener('click', async () => {
-            const username = userInp.value.trim();
-            const password = passInp.value;
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="CoolPlayer2017" autocomplete="username">
+      </div>
 
-            if (username.length < 3 || password.length < 6) {
-                alert("Ник от 3 символов, пароль от 6!");
-                return;
-            }
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+      </div>
 
-            try {
-                // Регистрируем в Firebase
-                const fakeEmail = `${username}@erablox.com`;
-                const userCredential = await createUserWithEmailAndPassword(auth, fakeEmail, password);
-                
-                // Сохраняем ник в базу Firestore
-                await setDoc(doc(db, "(default)", userCredential.user.uid), {
-                    username: username,
-                    createdAt: new Date()
-                });
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min. 8 characters" autocomplete="new-password">
+      </div>
 
-                // Сохраняем ник в память браузера
-                localStorage.setItem('erablox_username', username);
+      <div>
+        <label>Date of Birth</label>
+        <div class="field-row">
+          <select id="month" aria-label="Month">
+            <option value="">Month</option>
+            <option>January</option><option>February</option><option>March</option>
+            <option>April</option><option>May</option><option>June</option>
+            <option>July</option><option>August</option><option>September</option>
+            <option>October</option><option>November</option><option>December</option>
+          </select>
+          <select id="day" aria-label="Day">
+            <option value="">Day</option>
+            <script>for(let i=1;i<=31;i++)document.write(`<option>${i}</option>`);</script>
+          </select>
+          <select id="year" aria-label="Year">
+            <option value="">Year</option>
+            <script>const y=new Date().getFullYear();for(let i=y;i>=y-100;i--)document.write(`<option>${i}</option>`);</script>
+          </select>
+        </div>
+      </div>
 
-                // Летим на главную
-                window.location.href = '../index.html';
+      <button class="btn-play" id="signupBtn" onclick="handleSignup()">Sign Up</button>
 
-            } catch (error) {
-                alert("Ошибка: " + error.message);
-            }
-        });
-    </script>
+      <p class="terms">
+        By signing up, you agree to the <a href="#">Terms of Service</a>
+        and <a href="#">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function handleSignup() {
+  const u = document.getElementById('username').value.trim();
+  const e = document.getElementById('email').value.trim();
+  const p = document.getElementById('password').value;
+  const m = document.getElementById('month').value;
+  const d = document.getElementById('day').value;
+  const y = document.getElementById('year').value;
+  const err = document.getElementById('errMsg');
+
+  if (!u || !e || !p || !m || !d || !y) {
+    err.textContent = 'Please fill in all required fields.';
+    err.classList.add('show');
+    return;
+  }
+  if (p.length < 8) {
+    err.textContent = 'Password must be at least 8 characters.';
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+
+  // Store & redirect
+  localStorage.setItem('erablox_user', JSON.stringify({ username: u, email: e }));
+  window.location.href = 'reviewing.html';
+}
+</script>
 </body>
 </html>
